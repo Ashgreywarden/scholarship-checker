@@ -1,0 +1,615 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T12:43:31.891Z",
+  "title": "Design System: ScholarPath",
+  "extensions": {
+    "colorMeta": {
+      "brand": {
+        "role": "primary",
+        "displayName": "Lavender",
+        "canonical": "oklch(78.0% 0.119 287.7)",
+        "tonalRamp": [
+          "oklch(15.0% 0.027 287.7)",
+          "oklch(26.0% 0.073 287.7)",
+          "oklch(37.0% 0.103 287.7)",
+          "oklch(48.0% 0.117 287.7)",
+          "oklch(59.0% 0.118 287.7)",
+          "oklch(70.0% 0.108 287.7)",
+          "oklch(82.0% 0.080 287.7)",
+          "oklch(95.0% 0.027 287.7)"
+        ]
+      },
+      "brand-dark": {
+        "role": "primary",
+        "displayName": "Lavender, lit",
+        "canonical": "oklch(85.9% 0.075 289.8)",
+        "tonalRamp": [
+          "oklch(15.0% 0.017 289.8)",
+          "oklch(26.0% 0.046 289.8)",
+          "oklch(37.0% 0.065 289.8)",
+          "oklch(48.0% 0.073 289.8)",
+          "oklch(59.0% 0.074 289.8)",
+          "oklch(70.0% 0.068 289.8)",
+          "oklch(82.0% 0.050 289.8)",
+          "oklch(95.0% 0.017 289.8)"
+        ]
+      },
+      "brand-light": {
+        "role": "primary",
+        "displayName": "Indigo Wash",
+        "canonical": "oklch(23.3% 0.032 289.0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 289.0)",
+          "oklch(26.0% 0.020 289.0)",
+          "oklch(37.0% 0.028 289.0)",
+          "oklch(48.0% 0.032 289.0)",
+          "oklch(59.0% 0.032 289.0)",
+          "oklch(70.0% 0.030 289.0)",
+          "oklch(82.0% 0.022 289.0)",
+          "oklch(95.0% 0.007 289.0)"
+        ]
+      },
+      "accent": {
+        "role": "secondary",
+        "displayName": "Rose",
+        "canonical": "oklch(80.1% 0.096 0.3)",
+        "tonalRamp": [
+          "oklch(15.0% 0.022 0.3)",
+          "oklch(26.0% 0.060 0.3)",
+          "oklch(37.0% 0.083 0.3)",
+          "oklch(48.0% 0.095 0.3)",
+          "oklch(59.0% 0.096 0.3)",
+          "oklch(70.0% 0.088 0.3)",
+          "oklch(82.0% 0.065 0.3)",
+          "oklch(95.0% 0.022 0.3)"
+        ]
+      },
+      "accent-dark": {
+        "role": "secondary",
+        "displayName": "Rose, deep",
+        "canonical": "oklch(71.3% 0.126 1.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.029 1.4)",
+          "oklch(26.0% 0.078 1.4)",
+          "oklch(37.0% 0.109 1.4)",
+          "oklch(48.0% 0.124 1.4)",
+          "oklch(59.0% 0.125 1.4)",
+          "oklch(70.0% 0.115 1.4)",
+          "oklch(82.0% 0.085 1.4)",
+          "oklch(95.0% 0.029 1.4)"
+        ]
+      },
+      "margin": {
+        "role": "tertiary",
+        "displayName": "Bright Rose",
+        "canonical": "oklch(77.1% 0.138 11.9)",
+        "tonalRamp": [
+          "oklch(15.0% 0.032 11.9)",
+          "oklch(26.0% 0.086 11.9)",
+          "oklch(37.0% 0.120 11.9)",
+          "oklch(48.0% 0.136 11.9)",
+          "oklch(59.0% 0.138 11.9)",
+          "oklch(70.0% 0.126 11.9)",
+          "oklch(82.0% 0.093 11.9)",
+          "oklch(95.0% 0.032 11.9)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Indigo Black",
+        "canonical": "oklch(18.8% 0.018 289.6)",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 289.6)",
+          "oklch(26.0% 0.012 289.6)",
+          "oklch(37.0% 0.017 289.6)",
+          "oklch(48.0% 0.020 289.6)",
+          "oklch(59.0% 0.020 289.6)",
+          "oklch(70.0% 0.018 289.6)",
+          "oklch(82.0% 0.013 289.6)",
+          "oklch(95.0% 0.005 289.6)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ivory",
+        "canonical": "oklch(95.7% 0.014 299.8)",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 299.8)",
+          "oklch(26.0% 0.012 299.8)",
+          "oklch(37.0% 0.017 299.8)",
+          "oklch(48.0% 0.020 299.8)",
+          "oklch(59.0% 0.020 299.8)",
+          "oklch(70.0% 0.018 299.8)",
+          "oklch(82.0% 0.013 299.8)",
+          "oklch(95.0% 0.005 299.8)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Dim Ivory",
+        "canonical": "oklch(73.4% 0.035 295.1)",
+        "tonalRamp": [
+          "oklch(15.0% 0.008 295.1)",
+          "oklch(26.0% 0.021 295.1)",
+          "oklch(37.0% 0.030 295.1)",
+          "oklch(48.0% 0.034 295.1)",
+          "oklch(59.0% 0.035 295.1)",
+          "oklch(70.0% 0.032 295.1)",
+          "oklch(82.0% 0.023 295.1)",
+          "oklch(95.0% 0.008 295.1)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "oklch(31.3% 0.036 291.1)",
+        "tonalRamp": [
+          "oklch(15.0% 0.008 291.1)",
+          "oklch(26.0% 0.022 291.1)",
+          "oklch(37.0% 0.031 291.1)",
+          "oklch(48.0% 0.035 291.1)",
+          "oklch(59.0% 0.035 291.1)",
+          "oklch(70.0% 0.032 291.1)",
+          "oklch(82.0% 0.024 291.1)",
+          "oklch(95.0% 0.008 291.1)"
+        ]
+      },
+      "status-green": {
+        "role": "status",
+        "displayName": "Verdict Green",
+        "canonical": "oklch(83.2% 0.099 158.3)",
+        "tonalRamp": [
+          "oklch(15.0% 0.023 158.3)",
+          "oklch(26.0% 0.061 158.3)",
+          "oklch(37.0% 0.086 158.3)",
+          "oklch(48.0% 0.097 158.3)",
+          "oklch(59.0% 0.098 158.3)",
+          "oklch(70.0% 0.090 158.3)",
+          "oklch(82.0% 0.067 158.3)",
+          "oklch(95.0% 0.023 158.3)"
+        ]
+      },
+      "status-greenBg": {
+        "role": "status",
+        "displayName": "Verdict Green Tint",
+        "canonical": "oklch(28.7% 0.033 176.5)",
+        "tonalRamp": [
+          "oklch(15.0% 0.008 176.5)",
+          "oklch(26.0% 0.021 176.5)",
+          "oklch(37.0% 0.029 176.5)",
+          "oklch(48.0% 0.033 176.5)",
+          "oklch(59.0% 0.033 176.5)",
+          "oklch(70.0% 0.030 176.5)",
+          "oklch(82.0% 0.022 176.5)",
+          "oklch(95.0% 0.008 176.5)"
+        ]
+      },
+      "status-amber": {
+        "role": "status",
+        "displayName": "Verdict Amber",
+        "canonical": "oklch(86.8% 0.110 86.7)",
+        "tonalRamp": [
+          "oklch(15.0% 0.025 86.7)",
+          "oklch(26.0% 0.068 86.7)",
+          "oklch(37.0% 0.095 86.7)",
+          "oklch(48.0% 0.108 86.7)",
+          "oklch(59.0% 0.109 86.7)",
+          "oklch(70.0% 0.100 86.7)",
+          "oklch(82.0% 0.074 86.7)",
+          "oklch(95.0% 0.025 86.7)"
+        ]
+      },
+      "status-amberBg": {
+        "role": "status",
+        "displayName": "Verdict Amber Tint",
+        "canonical": "oklch(31.1% 0.047 86.9)",
+        "tonalRamp": [
+          "oklch(15.0% 0.011 86.9)",
+          "oklch(26.0% 0.029 86.9)",
+          "oklch(37.0% 0.041 86.9)",
+          "oklch(48.0% 0.046 86.9)",
+          "oklch(59.0% 0.047 86.9)",
+          "oklch(70.0% 0.043 86.9)",
+          "oklch(82.0% 0.032 86.9)",
+          "oklch(95.0% 0.011 86.9)"
+        ]
+      },
+      "status-red": {
+        "role": "status",
+        "displayName": "Verdict Red",
+        "canonical": "oklch(79.4% 0.119 20.0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.027 20.0)",
+          "oklch(26.0% 0.074 20.0)",
+          "oklch(37.0% 0.103 20.0)",
+          "oklch(48.0% 0.117 20.0)",
+          "oklch(59.0% 0.118 20.0)",
+          "oklch(70.0% 0.108 20.0)",
+          "oklch(82.0% 0.080 20.0)",
+          "oklch(95.0% 0.027 20.0)"
+        ]
+      },
+      "status-redBg": {
+        "role": "status",
+        "displayName": "Verdict Red Tint",
+        "canonical": "oklch(27.1% 0.055 10.7)",
+        "tonalRamp": [
+          "oklch(15.0% 0.013 10.7)",
+          "oklch(26.0% 0.034 10.7)",
+          "oklch(37.0% 0.048 10.7)",
+          "oklch(48.0% 0.054 10.7)",
+          "oklch(59.0% 0.055 10.7)",
+          "oklch(70.0% 0.050 10.7)",
+          "oklch(82.0% 0.037 10.7)",
+          "oklch(95.0% 0.013 10.7)"
+        ]
+      },
+      "status-grey": {
+        "role": "status",
+        "displayName": "Verdict Grey",
+        "canonical": "oklch(76.8% 0.031 296.1)",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 296.1)",
+          "oklch(26.0% 0.020 296.1)",
+          "oklch(37.0% 0.027 296.1)",
+          "oklch(48.0% 0.031 296.1)",
+          "oklch(59.0% 0.031 296.1)",
+          "oklch(70.0% 0.029 296.1)",
+          "oklch(82.0% 0.021 296.1)",
+          "oklch(95.0% 0.007 296.1)"
+        ]
+      },
+      "status-greyBg": {
+        "role": "status",
+        "displayName": "Verdict Grey Tint",
+        "canonical": "oklch(27.7% 0.038 288.0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.009 288.0)",
+          "oklch(26.0% 0.024 288.0)",
+          "oklch(37.0% 0.033 288.0)",
+          "oklch(48.0% 0.038 288.0)",
+          "oklch(59.0% 0.038 288.0)",
+          "oklch(70.0% 0.035 288.0)",
+          "oklch(82.0% 0.026 288.0)",
+          "oklch(95.0% 0.009 288.0)"
+        ]
+      },
+      "status-blue": {
+        "role": "status",
+        "displayName": "Verdict Blue",
+        "canonical": "oklch(83.2% 0.072 222.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.017 222.4)",
+          "oklch(26.0% 0.045 222.4)",
+          "oklch(37.0% 0.063 222.4)",
+          "oklch(48.0% 0.071 222.4)",
+          "oklch(59.0% 0.072 222.4)",
+          "oklch(70.0% 0.066 222.4)",
+          "oklch(82.0% 0.049 222.4)",
+          "oklch(95.0% 0.017 222.4)"
+        ]
+      },
+      "status-blueBg": {
+        "role": "status",
+        "displayName": "Verdict Blue Tint",
+        "canonical": "oklch(27.9% 0.036 229.7)",
+        "tonalRamp": [
+          "oklch(15.0% 0.008 229.7)",
+          "oklch(26.0% 0.022 229.7)",
+          "oklch(37.0% 0.031 229.7)",
+          "oklch(48.0% 0.036 229.7)",
+          "oklch(59.0% 0.036 229.7)",
+          "oklch(70.0% 0.033 229.7)",
+          "oklch(82.0% 0.024 229.7)",
+          "oklch(95.0% 0.008 229.7)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The hero headline only, lavender Rozha One painted in on load. 2.75rem on phones rising to 4.5rem."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles on Operate routes, scheme names in result rows, the wordmark. Rozha One 400, 1.875rem to 2.25rem (up to 3rem on coverage)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings, hero step names, current step title; at 1.125rem to 1.25rem it sets buttons, nav links, chips and expanders; at 2.25rem the rose numerals; at 3rem coverage totals. Rozha One 400."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All reading text in Mukta 400. Lead copy 1.125rem to 1.25rem; hints, quotes and metadata 0.875rem; form controls never below 16px; measure about 65ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "The painted word inside a stamp. Rozha One 400 at 0.875rem, sentence case, never tracked or capitalised."
+      }
+    },
+    "shadows": [
+      {
+        "name": "none",
+        "value": "none",
+        "purpose": "The system casts no shadows and no glows; --shadow-card is none. Depth is one step from indigo black to the indigo wash, or a rule."
+      }
+    ],
+    "motion": [
+      {
+        "name": "paint",
+        "value": "paint 700ms cubic-bezier(0.16, 1, 0.3, 1) both; from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(-10% -10% -10% -10%) }",
+        "purpose": "The one authored motion: the hero headline paints in once on load, left to right. Skipped under prefers-reduced-motion."
+      },
+      {
+        "name": "enter",
+        "value": "enter 180ms ease-out both; from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none }",
+        "purpose": "The rules panel sliding open under a result row, and a new profile step arriving."
+      },
+      {
+        "name": "transition-colors",
+        "value": "color, background-color, border-color 150ms",
+        "purpose": "Hover on buttons, chips and nav underlines. Nothing moves or lifts; only paint changes."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important } }",
+        "purpose": "All motion is removed, not shortened, for users who ask."
+      }
+    ],
+    "focus": [
+      {
+        "name": "color-scheme",
+        "value": "html { color-scheme: dark }",
+        "purpose": "Native controls, scrollbars and form widgets render dark."
+      },
+      {
+        "name": "focus-ring",
+        "value": ":focus-visible { outline: 3px solid #f2a4bb; outline-offset: 3px }",
+        "purpose": "Rose ring on every focusable element."
+      },
+      {
+        "name": "selection",
+        "value": "::selection { background: #b3abff; color: #13121b }",
+        "purpose": "Text selection is lavender with indigo-black text."
+      },
+      {
+        "name": "field-focus",
+        "value": "border-color: #b3abff",
+        "purpose": "Fields also turn their hairline edge lavender on focus."
+      },
+      {
+        "name": "caret-scrollbar",
+        "value": "caret-color: #b3abff; scrollbar-color: #b3abff #13121b",
+        "purpose": "Caret and scrollbar thumb are lavender on the dark ground."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ],
+    "layout": [
+      {
+        "name": "measure",
+        "value": "max-width: 72rem; padding-inline: 16px / 24px at sm / 32px at lg",
+        "purpose": "band-inner and page: the centred measure every band's content sits in."
+      },
+      {
+        "name": "hero-band",
+        "value": "grid 1.25fr 0.75fr at lg, gap 64px, padding-block 80px; one column, gap 40px, padding-block 48px below lg",
+        "purpose": "The landing's first viewport: one indigo-wash band to roughly 70% of the viewport."
+      },
+      {
+        "name": "touch-target",
+        "value": "min-height 44px (48px for buttons and fields)",
+        "purpose": "Budget Android phones: every control is tappable."
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Rozha One",
+        "role": "display",
+        "source": "next/font/google",
+        "weights": [
+          "400"
+        ],
+        "subsets": [
+          "latin",
+          "devanagari"
+        ],
+        "purpose": "High-contrast Devanagari-and-Latin display serif for headlines, buttons, stamps, nav and numerals. Devanagari coverage is a requirement for the planned Hindi version."
+      },
+      {
+        "name": "Mukta",
+        "role": "body",
+        "source": "next/font/google",
+        "weights": [
+          "400",
+          "500",
+          "600",
+          "700"
+        ],
+        "subsets": [
+          "latin",
+          "devanagari"
+        ],
+        "purpose": "Ek Type's humanist sans for reading. Devanagari coverage is a requirement for the planned Hindi version."
+      }
+    ],
+    "chartColors": [
+      {
+        "name": "state",
+        "value": "#5fae84",
+        "purpose": "Coverage chart series for state governments; not a theme token."
+      },
+      {
+        "name": "foundation",
+        "value": "#d9a06f",
+        "purpose": "Coverage chart series for foundations; not a theme token."
+      },
+      {
+        "name": "stale-cycle",
+        "value": "#6c6880",
+        "purpose": "Coverage chart series for old-cycle deadlines; not a theme token."
+      }
+    ],
+    "world": {
+      "name": "The Night Notice Board",
+      "form": "a dark notice board: lavender serif headlines on indigo black, rows under hairlines",
+      "colourStrategy": "Dark ground with one lavender fill per screen; rose for small marks only.",
+      "replaced": "the blue-ink / bone-paper look and the painted-signboard experiment (replacement world, not seeded; no world: provenance)"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one lavender fill on a screen: the primary action (Find my scholarships, Apply on official portal, Next).",
+      "html": "<div class=\"ds-dark\"><a class=\"ds-btn-primary\" href=\"#\">Find my scholarships <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a></div>",
+      "css": ".ds-dark { padding:16px; background:var(--color-paper,#13121b); } .ds-btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:12px 20px; background:var(--color-brand,#b3abff); color:var(--color-paper,#13121b); border:0; border-radius:4px; font-family: var(--font-display-nf), 'Rozha One', var(--font-body-nf), 'Mukta', system-ui, sans-serif; font-size:1.125rem; font-weight:400; text-decoration:none; transition:background-color .15s; } .ds-btn-primary:hover { background:var(--color-brand-dark,#cfc9ff); } .ds-btn-primary:focus-visible { outline: 3px solid var(--color-accent, #f2a4bb); outline-offset: 3px; } .ds-btn-primary:disabled, .ds-btn-primary[aria-disabled=\"true\"] { opacity:.6; cursor:not-allowed; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined lavender button for Back, Clear filters, Review my profile; fills lavender on hover.",
+      "html": "<div class=\"ds-dark\"><button class=\"ds-btn-secondary\" type=\"button\">Clear filters</button></div>",
+      "css": ".ds-dark { padding:16px; background:var(--color-paper,#13121b); } .ds-btn-secondary { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:48px; padding:12px 20px; background:transparent; color:var(--color-brand,#b3abff); border:1px solid var(--color-brand,#b3abff); border-radius:4px; font-family: var(--font-display-nf), 'Rozha One', var(--font-body-nf), 'Mukta', system-ui, sans-serif; font-size:1.125rem; font-weight:400; cursor:pointer; transition:background-color .15s, color .15s; } .ds-btn-secondary:hover { background:var(--color-brand,#b3abff); color:var(--color-paper,#13121b); } .ds-btn-secondary:focus-visible { outline: 3px solid var(--color-accent, #f2a4bb); outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "refersTo": "text-link",
+      "description": "Lavender underlined link for secondary navigation (Read official source, Edit my profile).",
+      "html": "<div class=\"ds-dark\"><a class=\"ds-text-link\" href=\"#\">See what the data bank covers <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a></div>",
+      "css": ".ds-dark { padding:16px; background:var(--color-paper,#13121b); } .ds-text-link { display:inline-flex; align-items:center; gap:8px; min-height:44px; font-family: var(--font-body-nf), 'Mukta', system-ui, sans-serif; font-weight:600; color:var(--color-brand,#b3abff); text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px; text-decoration-color:rgba(179,171,255,.5); } .ds-text-link:hover { text-decoration-color:var(--color-brand,#b3abff); } .ds-text-link:focus-visible { outline: 3px solid var(--color-accent, #f2a4bb); outline-offset: 3px; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Text input or select: indigo-wash fill, hairline edge, 48px tall, 16px ivory text; edge turns lavender on focus.",
+      "html": "<div class=\"ds-dark\"><label class=\"ds-field-label\" for=\"ds-income\">Annual family income <span class=\"ds-field-optional\">(optional)</span></label><p class=\"ds-field-hint\">As on the income certificate.</p><input class=\"ds-field\" id=\"ds-income\" type=\"text\" placeholder=\"e.g. 150000\"></div>",
+      "css": ".ds-dark { padding:16px; background:var(--color-paper,#13121b); color:var(--color-ink,#f2eff9); } .ds-field-label { display:block; margin-bottom:8px; font-family: var(--font-body-nf), 'Mukta', system-ui, sans-serif; font-weight:600; } .ds-field-optional { font-weight:400; color:var(--color-muted,#aaa5bd); } .ds-field-hint { margin:0 0 8px; font-family: var(--font-body-nf), 'Mukta', system-ui, sans-serif; font-size:.875rem; color:var(--color-muted,#aaa5bd); } .ds-field { box-sizing:border-box; width:100%; min-height:48px; padding:12px 16px; background:var(--color-brand-light,#1d1b2c); color:var(--color-ink,#f2eff9); border:1px solid var(--color-line,#312e42); border-radius:4px; font-family: var(--font-body-nf), 'Mukta', system-ui, sans-serif; font-size:16px; } .ds-field::placeholder { color:var(--color-muted,#aaa5bd); } .ds-field:focus { border-color:var(--color-brand,#b3abff); } .ds-field:focus-visible { outline: 3px solid var(--color-accent, #f2a4bb); outline-offset: 3px; }"
+    },
+    {
+      "name": "Stamp",
+      "kind": "chip",
+      "refersTo": "stamp",
+      "description": "A verdict or deadline painted as a word: flat, square-cornered, dim tint behind a bright word of the same hue, always with an icon.",
+      "html": "<div class=\"ds-dark\"><span class=\"ds-stamp ds-stamp-green\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg>Likely eligible</span> <span class=\"ds-stamp ds-stamp-amber\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/></svg>Can't tell</span> <span class=\"ds-stamp ds-stamp-red\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9-6 6\"/><path d=\"m9 9 6 6\"/></svg>Not eligible</span> <span class=\"ds-stamp ds-stamp-grey\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/></svg>Old cycle, check portal</span> <span class=\"ds-stamp ds-stamp-blue\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/></svg>Passes the rules we can check</span></div>",
+      "css": ".ds-dark { display:flex; flex-wrap:wrap; gap:8px; padding:16px; background:var(--color-paper,#13121b); } .ds-stamp { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:4px; font-family: var(--font-display-nf), 'Rozha One', var(--font-body-nf), 'Mukta', system-ui, sans-serif; font-size:.875rem; line-height:1.375; } .ds-stamp-green { background:var(--color-status-greenBg,#17302a); color:var(--color-status-green,#8fdcb0); } .ds-stamp-amber { background:var(--color-status-amberBg,#3b2f12); color:var(--color-status-amber,#f3cf7c); } .ds-stamp-red { background:var(--color-status-redBg,#3d1a20); color:var(--color-status-red,#ff9c9c); } .ds-stamp-grey { background:var(--color-status-greyBg,#27253a); color:var(--color-status-grey,#b5b0c6); } .ds-stamp-blue { background:var(--color-status-blueBg,#142c37); color:var(--color-status-blue,#93d3ea); }"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Results filter toggle: hairline outline at rest, solid lavender when pressed.",
+      "html": "<div class=\"ds-dark\"><button class=\"ds-chip\" type=\"button\" aria-pressed=\"true\">Open now</button> <button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\">UG</button> <button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\">Govt</button></div>",
+      "css": ".ds-dark { padding:16px; background:var(--color-paper,#13121b); } .ds-chip { min-height:44px; padding:8px 16px; background:transparent; color:var(--color-ink,#f2eff9); border:2px solid var(--color-line,#312e42); border-radius:4px; font-family: var(--font-display-nf), 'Rozha One', var(--font-body-nf), 'Mukta', system-ui, sans-serif; font-size:1rem; cursor:pointer; transition:background-color .15s, border-color .15s; } .ds-chip:hover { border-color:var(--color-brand,#b3abff); } .ds-chip[aria-pressed=\"true\"] { background:var(--color-brand,#b3abff); border-color:var(--color-brand,#b3abff); color:var(--color-paper,#13121b); } .ds-chip:focus-visible { outline: 3px solid var(--color-accent, #f2a4bb); outline-offset: 3px; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "The header band on indigo black under a hairline: lavender wordmark left, Rozha One links right with a 4px lavender underline when current.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-nav-brand\" href=\"#\">ScholarPath</a><nav><ul class=\"ds-nav-list\"><li><a class=\"ds-nav-link\" href=\"#\" aria-current=\"page\">Scholarships</a></li><li><a class=\"ds-nav-link\" href=\"#\">Coverage</a></li></ul></nav></header>",
+      "css": ".ds-nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 24px; padding:12px 16px; background:var(--color-paper,#13121b); color:var(--color-ink,#f2eff9); border-bottom:1px solid var(--color-line,#312e42); } .ds-nav-brand { display:inline-flex; align-items:center; min-height:44px; font-family: var(--font-display-nf), 'Rozha One', var(--font-body-nf), 'Mukta', system-ui, sans-serif; font-size:1.875rem; color:var(--color-brand,#b3abff); text-decoration:none; } .ds-nav-list { display:flex; gap:4px; margin:0; padding:0; list-style:none; } .ds-nav-link { display:inline-flex; align-items:center; min-height:44px; padding:8px 8px 4px; border-bottom:4px solid transparent; font-family: var(--font-display-nf), 'Rozha One', var(--font-body-nf), 'Mukta', system-ui, sans-serif; font-size:1.125rem; color:var(--color-ink,#f2eff9); text-decoration:none; } .ds-nav-link:hover { border-bottom-color:var(--color-line,#312e42); } .ds-nav-link[aria-current=\"page\"] { border-bottom-color:var(--color-brand,#b3abff); color:var(--color-brand,#b3abff); } .ds-nav-link:focus-visible { outline: 3px solid var(--color-accent, #f2a4bb); outline-offset: 3px; } .ds-nav-brand:focus-visible { outline: 3px solid var(--color-accent, #f2a4bb); outline-offset: 3px; }"
+    },
+    {
+      "name": "Lettering",
+      "kind": "custom",
+      "refersTo": "lettering",
+      "description": "The hero headline on the indigo wash: Rozha One in lavender, painted in once on load with a clip-path wipe.",
+      "html": "<div class=\"ds-band-wash\"><h1 class=\"ds-lettering\">Find scholarships that may fit you.</h1><p class=\"ds-lead\">Answer a few questions. See support for college, understand the rules, and know where to apply.</p></div>",
+      "css": ".ds-band-wash { padding:48px 16px; background:var(--color-brand-light,#1d1b2c); color:var(--color-ink,#f2eff9); } .ds-lettering { margin:0; max-width:14ch; font-family: var(--font-display-nf), 'Rozha One', var(--font-body-nf), 'Mukta', system-ui, sans-serif; font-size:clamp(2.75rem, 2rem + 3vw, 4.5rem); font-weight:400; line-height:1.05; color:var(--color-brand,#b3abff); animation:ds-paint 700ms cubic-bezier(.16,1,.3,1) both; } .ds-lead { margin:24px 0 0; max-width:32rem; font-family: var(--font-body-nf), 'Mukta', system-ui, sans-serif; font-size:1.25rem; line-height:1.625; color:var(--color-muted,#aaa5bd); } @keyframes ds-paint { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(-10% -10% -10% -10%); } } @media (prefers-reduced-motion: reduce) { .ds-lettering { animation:none; } }"
+    },
+    {
+      "name": "Result Row",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "A scholarship as a row under a lavender rule, not a card: stamps, provider, name in Rozha One, amount in lavender, reason and hanging quote.",
+      "html": "<div class=\"ds-dark\"><article class=\"ds-row\"><div class=\"ds-row-stamps\"><span class=\"ds-stamp ds-stamp-green\">Likely eligible</span> <span class=\"ds-stamp ds-stamp-amber\">Closing soon</span></div><div class=\"ds-row-head\"><div><p class=\"ds-row-meta\"><strong>Ministry of Minority Affairs</strong> Central government</p><h2 class=\"ds-row-title\">Post Matric Scholarship for Minorities</h2></div><div class=\"ds-row-amount\"><p class=\"ds-row-amount-text\">Up to Rs 10,000 a year</p><p class=\"ds-row-meta\">Deadline: 31 Oct 2026</p></div></div><p class=\"ds-row-reason\">Your income, course and community match the published rules.</p><blockquote class=\"ds-painted-quote\">Students whose parents' annual income does not exceed Rs 2 lakh are eligible.</blockquote></article></div>",
+      "css": ".ds-dark { padding:16px; background:var(--color-paper,#13121b); } .ds-row { border-top:1px solid rgba(179,171,255,.4); padding:20px 0 24px; font-family: var(--font-body-nf), 'Mukta', system-ui, sans-serif; color:var(--color-ink,#f2eff9); } .ds-row-stamps { display:flex; flex-wrap:wrap; gap:8px; } .ds-row-head { display:flex; justify-content:space-between; gap:16px; margin-top:16px; } .ds-row-meta { margin:0; font-size:.875rem; color:var(--color-muted,#aaa5bd); } .ds-row-meta strong { color:var(--color-ink,#f2eff9); font-weight:600; } .ds-row-title { margin:4px 0 0; font-family: var(--font-display-nf), 'Rozha One', var(--font-body-nf), 'Mukta', system-ui, sans-serif; font-size:1.75rem; font-weight:400; line-height:1.2; } .ds-row-amount { text-align:right; max-width:16rem; } .ds-row-amount-text { margin:0; font-weight:600; color:var(--color-brand,#b3abff); } .ds-row-reason { margin:20px 0 0; font-size:.875rem; } .ds-painted-quote { position:relative; margin:8px 0 0; padding-left:32px; font-size:.875rem; color:var(--color-muted,#aaa5bd); white-space:pre-line; } .ds-painted-quote::before { content:\"\\201C\"; position:absolute; top:-6px; left:0; font-family: var(--font-body-nf), 'Mukta', system-ui, sans-serif; font-size:3rem; font-weight:700; line-height:1; color:var(--color-accent-dark,#e27f9d); } .ds-painted-quote.ds-flagged::before { color:var(--color-margin,#ff8d9d); } .ds-stamp { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:4px; font-family: var(--font-display-nf), 'Rozha One', var(--font-body-nf), 'Mukta', system-ui, sans-serif; font-size:.875rem; line-height:1.375; } .ds-stamp-green { background:var(--color-status-greenBg,#17302a); color:var(--color-status-green,#8fdcb0); } .ds-stamp-amber { background:var(--color-status-amberBg,#3b2f12); color:var(--color-status-amber,#f3cf7c); } .ds-stamp-red { background:var(--color-status-redBg,#3d1a20); color:var(--color-status-red,#ff9c9c); } .ds-stamp-grey { background:var(--color-status-greyBg,#27253a); color:var(--color-status-grey,#b5b0c6); } .ds-stamp-blue { background:var(--color-status-blueBg,#142c37); color:var(--color-status-blue,#93d3ea); }"
+    },
+    {
+      "name": "Rule Row",
+      "kind": "custom",
+      "refersTo": "rule-row",
+      "description": "One checked rule inside an opened result: a 36px tinted square with the result icon on a hairline rail, then label, result word and the hanging quote.",
+      "html": "<div class=\"ds-dark\"><ul class=\"ds-rules\"><li class=\"ds-rule\"><span class=\"ds-rule-mark ds-rule-pass\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg></span><div><p class=\"ds-rule-label\">Family income</p><p class=\"ds-rule-result\">Rule met</p><blockquote class=\"ds-painted-quote\">Annual family income from all sources should not exceed Rs 2.5 lakh.</blockquote></div></li><li class=\"ds-rule\"><span class=\"ds-rule-mark ds-rule-unknown\"><svg width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/></svg></span><div><p class=\"ds-rule-label\">Minimum marks</p><p class=\"ds-rule-result\">Can't tell</p><blockquote class=\"ds-painted-quote ds-flagged\">Minimum 50% marks in the previous examination.</blockquote></div></li></ul></div>",
+      "css": ".ds-dark { padding:16px; background:var(--color-paper,#13121b); } .ds-rules { position:relative; margin:0; padding:0; list-style:none; font-family: var(--font-body-nf), 'Mukta', system-ui, sans-serif; color:var(--color-ink,#f2eff9); } .ds-rules::before { content:\"\"; position:absolute; left:17px; top:32px; bottom:32px; width:1px; background:var(--color-line,#312e42); } .ds-rule { position:relative; display:flex; gap:16px; padding:16px 0; } .ds-rule-mark { position:relative; z-index:1; display:flex; align-items:center; justify-content:center; width:36px; height:36px; flex-shrink:0; border-radius:4px; } .ds-rule-pass { background:var(--color-status-greenBg,#17302a); color:var(--color-status-green,#8fdcb0); } .ds-rule-unknown { background:var(--color-status-amberBg,#3b2f12); color:var(--color-status-amber,#f3cf7c); } .ds-rule-label { margin:0; font-weight:600; } .ds-rule-result { margin:0; font-size:.875rem; color:var(--color-muted,#aaa5bd); } .ds-painted-quote { position:relative; margin:8px 0 0; padding-left:32px; font-size:.875rem; color:var(--color-muted,#aaa5bd); white-space:pre-line; } .ds-painted-quote::before { content:\"\\201C\"; position:absolute; top:-6px; left:0; font-family: var(--font-body-nf), 'Mukta', system-ui, sans-serif; font-size:3rem; font-weight:700; line-height:1; color:var(--color-accent-dark,#e27f9d); } .ds-painted-quote.ds-flagged::before { color:var(--color-margin,#ff8d9d); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Night Notice Board",
+    "overview": "ScholarPath is a dark board read at night: lavender serif headlines on indigo black, a slightly lighter indigo wash where the hero sits, and everything else laid out as rows under hairlines. The one display face, Rozha One, is a high-contrast Devanagari-and-Latin serif, so headlines, buttons, nav links and painted verdict words all carry the same lettered voice; Mukta does the reading. Small marks (numerals, icons, the quote mark a rule hangs from) are rose, so the eye finds the structure before it reads the text. This is a replacement world, built after the blue-ink-on-paper look and the painted-signboard experiment; nothing of either palette survives, and it is not seeded from a catalog world.\n\nThe density is calm and the hierarchy is loud. There is one filled button per screen, lavender with dark text, and it is the only object painted solid lavender. Content never sits in boxes: a result is a row under a single lavender rule at 40%, a form is a section under the same rule, rows inside are divided by a hairline, and quotes are indented under an oversized rose quote mark. The surface is flat at every depth; depth is only ever a step from indigo black to the indigo wash. Students arrive on budget Android phones, so contrast is high, type is large, every control is at least 44px tall, and no status relies on colour alone.\n\nThe system refuses the category's arrangement: no hero split beside a device, no grid of rounded scheme cards, no gradient, no drop shadow, no glassy surface, no light mode.",
+    "keyCharacteristics": [
+      "Dark ground: indigo black with the hero on a lighter indigo wash; `color-scheme: dark`.",
+      "One lavender fill per screen: the primary action. Headlines and the wordmark are lavender text.",
+      "Rose for small marks only: numerals, icons, the quote mark; bright rose when a quote is flagged.",
+      "No boxes: rows under hairlines and a single lavender rule to open a section.",
+      "Verdicts and deadlines are flat square stamps, each with a word and an icon.",
+      "Rozha One and Mukta, both covering Latin and Devanagari.",
+      "One authored motion: the hero headline paints in once on load; the rules panel slides open."
+    ],
+    "rules": [
+      {
+        "name": "The One Lavender Fill Rule",
+        "body": "On any screen exactly one object is painted solid lavender: the primary action. Lavender may be text, an underline or a hairline; it is a fill only on the primary button, a pressed chip and the step markers.",
+        "section": "colors"
+      },
+      {
+        "name": "The Rose Mark Rule",
+        "body": "Rose is never a fill behind text and never a headline. It marks: numerals, icons, the quote mark, the focus ring.",
+        "section": "colors"
+      },
+      {
+        "name": "The Word and Icon Rule",
+        "body": "A status colour never carries meaning on its own; every stamp and every rule marker has a word and a glyph.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Weight Rule",
+        "body": "Rozha One is used at 400 only. Hierarchy comes from size and colour, never from a bolder cut, caps, or letter-spacing.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lettered Word Rule",
+        "body": "Anything that acts (buttons, nav, chips, expanders) and anything that judges (verdict and deadline stamps, readiness lines) is set in Rozha One. Explanation is set in Mukta.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two Indigos Rule",
+        "body": "Depth is one step, from indigo black to indigo wash, and never more. No `box-shadow`, no blur, no translucent surface, no backdrop filter, no gradient.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep the ground indigo black and step up to the indigo wash only for the hero band, footer, fields and tooltips.",
+      "**Do** give each screen exactly one lavender filled button, the primary action; everything else is an outlined secondary or a lavender text link.",
+      "**Do** separate content with rules (a lavender rule at 40% to open a section, a hairline between rows) instead of enclosing it.",
+      "**Do** set every acting or judging word (buttons, nav, chips, stamps, readiness lines) in Rozha One at 400, and everything that explains in Mukta.",
+      "**Do** use rose only for small marks: numerals, icons, the quote mark, the focus ring.",
+      "**Do** pair every status colour with its word and a lucide icon; stamps are flat, square-cornered, and never pills.",
+      "**Do** quote the rule next to the verdict, hung from the deep-rose quote mark, bright rose if unverified.",
+      "**Do** keep form text at 16px or larger, targets at 44px or taller, and the rose 3px focus ring on everything focusable.",
+      "**Do** load both typefaces with the Devanagari subset so Hindi copy can share the same voice."
+    ],
+    "donts": [
+      "**Don't** put content in cards, panels or boxes, or arrange schemes in a grid of same-size tiles.",
+      "**Don't** cast a shadow, blur anything, add a glow, or use a translucent or glass surface.",
+      "**Don't** use pills, 8px-plus corners on components, gradients, a light mode, or either palette this world replaced.",
+      "**Don't** fill anything with rose, or set a headline in rose; don't add colours beyond the two indigos, lavender, the roses, ivory and the five status tints.",
+      "**Don't** animate verdict words, stamps, or anything other than the hero headline's single paint-in and the rules panel's short slide.",
+      "**Don't** set Rozha One in caps, in a heavier weight, or tracked out; don't use Mukta for a button or a stamp.",
+      "**Don't** split the hero beside a device mock-up or put scheme counts on the landing page."
+    ]
+  }
+}
