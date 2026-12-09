@@ -49,7 +49,7 @@ export function WebSearchResults({ profile }: { profile: Record<string, string> 
 
   return (
     <section aria-labelledby="web-search-title" className="mt-12" data-testid="web-search">
-      <h2 id="web-search-title" className="font-display text-2xl font-semibold">
+      <h2 id="web-search-title" className="font-display text-2xl">
         Found on the web (not in our data bank)
       </h2>
       <p className="mt-2 max-w-2xl text-muted">
@@ -78,7 +78,7 @@ export function WebSearchResults({ profile }: { profile: Record<string, string> 
           </p>
         )}
         {state === "error" && (
-          <p role="alert" className="rounded-lg bg-status-amberBg p-4 text-status-amber">
+          <p role="alert" className="font-semibold text-status-amber">
             {message} Your results above are still valid.
           </p>
         )}
@@ -92,25 +92,25 @@ export function WebSearchResults({ profile }: { profile: Record<string, string> 
       {results.length > 0 && (
         <ul className="mt-4 space-y-4">
           {results.map((r) => (
-            <li key={r.official_url} className="card p-5 sm:p-6" data-testid="web-result" data-verified={r.verification}>
+            <li key={r.official_url} className="card pt-5" data-testid="web-result" data-verified={r.verification}>
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-status-greyBg px-3 py-1.5 text-sm font-semibold text-status-grey">
+                <span className="stamp bg-status-greyBg text-status-grey">
                   <Globe size={16} aria-hidden="true" /> Possible match
                 </span>
                 {r.verification === "verified" ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-status-greenBg px-3 py-1.5 text-sm font-semibold text-status-green">
+                  <span className="stamp bg-status-greenBg text-status-green">
                     <CheckCircle2 size={16} aria-hidden="true" /> Rule checked on source
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-status-amberBg px-3 py-1.5 text-sm font-semibold text-status-amber">
+                  <span className="stamp bg-status-amberBg text-status-amber">
                     <HelpCircle size={16} aria-hidden="true" /> Couldn&apos;t verify the rule. Check the official page before applying
                   </span>
                 )}
               </div>
               <p className="mt-4 text-sm text-muted">{r.provider || r.host}</p>
-              <h3 className="mt-1 font-display text-xl font-semibold">{r.name}</h3>
+              <h3 className="mt-1 font-display text-2xl leading-tight">{r.name}</h3>
               {r.why && <p className="mt-2">{r.why}</p>}
-              <blockquote className="mt-3 border-l-2 border-line pl-3 text-muted">“{r.quote}”</blockquote>
+              <blockquote className="painted-quote mt-3">{r.quote}</blockquote>
               {r.deadline_text && (
                 <p className="mt-2 text-sm text-muted">Deadline on the page: {r.deadline_text}</p>
               )}

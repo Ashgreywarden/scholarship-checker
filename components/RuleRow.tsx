@@ -1,4 +1,4 @@
-import { Check, CircleAlert, HelpCircle, Info, X } from "lucide-react";
+import { Check, CircleAlert, HelpCircle, Info, TriangleAlert, X } from "lucide-react";
 import type { Rule } from "@/lib/ui/types";
 
 const ruleStyles = {
@@ -30,7 +30,7 @@ export function RuleRow({ rule }: { rule: Rule }) {
   return (
     <li className="relative flex gap-4 py-4" data-testid="rule-row" data-result={rule.flagged ? "flagged" : rule.result}>
       <span
-        className={`relative z-10 flex size-9 shrink-0 items-center justify-center rounded-full ${color}`}
+        className={`relative z-10 flex size-9 shrink-0 items-center justify-center rounded-sm ${color}`}
       >
         <Icon size={19} aria-hidden="true" />
         <span className="sr-only">{label}</span>
@@ -44,26 +44,24 @@ export function RuleRow({ rule }: { rule: Rule }) {
         {rule.flagged && (
           <p
             data-testid="flag"
-            className="mt-2 rounded-lg border border-accent bg-status-amberBg px-3 py-2 text-sm font-semibold text-status-amber"
+            className="mt-2 text-sm font-semibold text-status-amber"
           >
-            ⚠ Quote not found in your text. Not counted.
+            <TriangleAlert size={16} aria-hidden="true" className="mr-1.5 inline-block align-[-3px]" />Quote not found in your text. Not counted.
           </p>
         )}
 
         {rule.quote ? (
           <blockquote
-            className={`mt-2 whitespace-pre-line border-l-2 pl-3 text-sm text-muted ${
-              rule.flagged ? "border-accent" : "border-line"
-            }`}
+            className={`painted-quote mt-2 whitespace-pre-line text-sm ${rule.flagged ? "painted-quote-flagged" : ""}`}
           >
-            “{rule.quote}”
+            {rule.quote}
           </blockquote>
         ) : rule.sourceNote ? (
           <p className="mt-2 text-sm text-muted">Source: {rule.sourceNote} (no direct quote)</p>
         ) : null}
 
         {rule.result === "unknown" && !rule.flagged && !rule.note && rule.question && (
-          <div className="mt-3 rounded-lg bg-status-amberBg p-3 text-status-amber">
+          <div className="mt-3 text-status-amber">
             <p className="font-semibold">Why can&apos;t we tell?</p>
             <p>{rule.question}</p>
           </div>

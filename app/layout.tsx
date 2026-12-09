@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Baloo_2, Mukta } from "next/font/google";
+import { Mukta, Rozha_One } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import "./globals.css";
 
-// Both families are from Ek Type, an Indian type foundry, and cover Latin and Devanagari.
+// Mukta (Ek Type) for reading; Rozha One, a high-contrast display serif, for
+// headlines. Both cover Latin and Devanagari.
 const body = Mukta({
   subsets: ["latin", "devanagari"],
   weight: ["400", "500", "600", "700"],
@@ -12,9 +13,9 @@ const body = Mukta({
   display: "swap",
 });
 
-const display = Baloo_2({
+const display = Rozha_One({
   subsets: ["latin", "devanagari"],
-  weight: ["600", "700"],
+  weight: "400",
   variable: "--font-display-nf",
   display: "swap",
 });
@@ -31,6 +32,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  themeColor: "#13121b",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -39,9 +41,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         <SiteHeader />
         {children}
-        <footer className="mx-auto mt-8 max-w-6xl border-t border-line px-4 py-6 text-sm text-muted sm:px-6 lg:px-8">
-          ScholarPath helps you understand published rules. Providers make the
-          final decision. Always confirm details on the official portal.
+        <footer className="band band-ink mt-12">
+          <div className="band-inner flex flex-col gap-2 py-6 text-sm sm:flex-row sm:items-baseline sm:justify-between">
+            <p className="font-display text-lg text-brand">ScholarPath</p>
+            <p className="max-w-xl text-muted">
+              Helps you understand published rules. Providers make the final
+              decision. Always confirm details on the official portal.
+            </p>
+          </div>
         </footer>
       </body>
     </html>

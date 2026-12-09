@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { ChevronDown, ExternalLink, FileCheck2, MapPin } from "lucide-react";
+import { ChevronDown, ExternalLink, FileCheck2, MapPin, TriangleAlert } from "lucide-react";
 import { formatDate, officialUrl } from "@/lib/ui/format";
 import { PROVIDER_LABELS } from "@/lib/ui/adapters";
 import type { Scheme } from "@/lib/ui/types";
@@ -12,11 +12,9 @@ function Quote({ text, flagged = false }: { text: string | null; flagged?: boole
   if (!text) return null;
   return (
     <blockquote
-      className={`mt-1 whitespace-pre-line border-l-2 pl-3 text-sm text-muted ${
-        flagged ? "border-accent" : "border-line"
-      }`}
+      className={`painted-quote mt-2 whitespace-pre-line text-sm ${flagged ? "painted-quote-flagged" : ""}`}
     >
-      “{text}”
+      {text}
     </blockquote>
   );
 }
@@ -56,14 +54,14 @@ export function SchemeCard({
 
   return (
     <article
-      className="card overflow-hidden"
+      className="card"
       aria-labelledby={titleId}
       data-testid="scheme-card"
       data-id={scheme.id}
       data-verdict={scheme.verdict}
       data-status={status}
     >
-      <div className="p-5 sm:p-6">
+      <div className="pb-5 pt-5 sm:pb-6">
         <div className="flex flex-wrap items-center gap-2">
           <StatusBadge status={scheme.verdict} kind="verdict" />
           <StatusBadge status={status} kind="deadline" />
@@ -85,7 +83,7 @@ export function SchemeCard({
             </p>
             <h2
               id={titleId}
-              className="mt-1 font-display text-xl font-semibold sm:text-2xl"
+              className="mt-1 font-display text-2xl leading-tight sm:text-3xl"
             >
               {scheme.name}
             </h2>
@@ -104,10 +102,10 @@ export function SchemeCard({
 
         {insight && (
           <div
-            className="mt-4 rounded-lg border border-brand/25 bg-brand-light p-3"
+            className="mt-5"
             data-testid="insight"
           >
-            <p className="text-sm font-semibold text-brand">Why it fits you</p>
+            <p className="font-display text-lg text-brand">Why it fits you</p>
             <p className="mt-0.5 text-ink" data-testid="why-it-fits">
               {insight.why}
             </p>
@@ -119,7 +117,7 @@ export function SchemeCard({
           </div>
         )}
 
-        <div className="mt-4 rounded-lg bg-paper p-3">
+        <div className="mt-5">
           <p className="text-sm text-ink" data-testid="reason">
             {scheme.summary.text}
           </p>
@@ -177,7 +175,7 @@ export function SchemeCard({
           aria-controls={panelId}
           onClick={() => setExpanded((value) => !value)}
           className="mt-4 flex min-h-11 w-full items-center justify-between gap-3
-            rounded-lg text-left font-semibold text-brand"
+            text-left font-display text-lg text-brand"
         >
           {expanded
             ? "Hide rules and documents"
@@ -192,7 +190,7 @@ export function SchemeCard({
 
       <div id={panelId} hidden={!expanded}>
         {expanded && (
-          <div className="animate-enter border-t border-line bg-paper/60 p-5 sm:p-6">
+          <div className="animate-enter border-t border-line pb-6 pt-5">
             <h3 className="font-semibold">How your profile fits</h3>
 
             <ul className="relative mt-2">
@@ -206,7 +204,7 @@ export function SchemeCard({
             </ul>
 
             {scheme.amount.quote && (
-              <div className="mt-4 rounded-lg border border-line bg-white p-4">
+              <div className="mt-6 border-t border-line pt-4">
                 <h3 className="font-semibold">Amount</h3>
                 <p className="mt-1 text-muted">{scheme.amount.text}</p>
                 <Quote text={scheme.amount.quote} />
@@ -214,7 +212,7 @@ export function SchemeCard({
             )}
 
             {scheme.deadlines && scheme.deadlines.length > 0 && (
-              <div className="mt-4 rounded-lg border border-line bg-white p-4">
+              <div className="mt-6 border-t border-line pt-4">
                 <h3 className="font-semibold">Deadline details</h3>
                 <ul className="mt-2 space-y-3">
                   {scheme.deadlines.map((line, index) => (
@@ -230,17 +228,17 @@ export function SchemeCard({
                       {line.flagged && (
                         <p
                           data-testid="flag"
-                          className="mt-1 rounded-lg border border-accent bg-status-amberBg px-3 py-2 text-sm font-semibold text-status-amber"
+                          className="mt-1 text-sm font-semibold text-status-amber"
                         >
-                          ⚠ Quote not found in your text. Not counted.
+                          <TriangleAlert size={16} aria-hidden="true" className="mr-1.5 inline-block align-[-3px]" />Quote not found in your text. Not counted.
                         </p>
                       )}
                       {line.note && (
                         <p
                           data-testid="date-note"
-                          className="mt-1 rounded-lg border border-accent bg-status-amberBg px-3 py-2 text-sm font-semibold text-status-amber"
+                          className="mt-1 text-sm font-semibold text-status-amber"
                         >
-                          ⚠ {line.note}
+                          <TriangleAlert size={16} aria-hidden="true" className="mr-1.5 inline-block align-[-3px]" />{line.note}
                         </p>
                       )}
                       <Quote text={line.quote} flagged={line.flagged} />
@@ -250,7 +248,7 @@ export function SchemeCard({
               </div>
             )}
 
-            <div className="mt-4 rounded-lg border border-line bg-white p-4">
+            <div className="mt-6 border-t border-line pt-4">
               <h3 className="flex items-center gap-2 font-semibold">
                 <FileCheck2 size={19} aria-hidden="true" />
                 Documents to keep ready
@@ -285,9 +283,9 @@ export function SchemeCard({
                             {!doc.verified && (
                               <p
                                 data-testid="flag"
-                                className="mt-1 rounded-lg border border-accent bg-status-amberBg px-3 py-2 text-sm font-semibold text-status-amber"
+                                className="mt-1 text-sm font-semibold text-status-amber"
                               >
-                                ⚠ Quote not found in your text. Not counted.
+                                <TriangleAlert size={16} aria-hidden="true" className="mr-1.5 inline-block align-[-3px]" />Quote not found in your text. Not counted.
                               </p>
                             )}
                             {doc.quote && (

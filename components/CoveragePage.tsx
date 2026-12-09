@@ -19,21 +19,21 @@ import { PROVIDER_LABELS } from "@/lib/ui/adapters";
 import { EmptyState } from "./FeedbackState";
 
 const PROVIDER_COLORS: Partial<Record<ProviderType, string>> = {
-  government: "#115E59",
-  state: "#527570",
-  foundation: "#7A4B2A",
-  corporate: "#92400E",
-  trust: "#6D5B89",
-  foreign_government: "#1D4ED8",
-  institute: "#0F766E",
+  government: "#8fdcb0",
+  state: "#5fae84",
+  foundation: "#d9a06f",
+  corporate: "#ff8d9d",
+  trust: "#b3abff",
+  foreign_government: "#93d3ea",
+  institute: "#f3cf7c",
 };
 
 const STATUSES = [
-  { key: "open", name: "Open", color: "#166534" },
-  { key: "closing_soon", name: "Closing soon", color: "#92400E" },
-  { key: "closed", name: "Closed", color: "#B91C1C" },
-  { key: "stale_cycle", name: "Old cycle", color: "#9CA3AF" },
-  { key: "unknown", name: "No closing date", color: "#4B5563" },
+  { key: "open", name: "Open", color: "#8fdcb0" },
+  { key: "closing_soon", name: "Closing soon", color: "#ff8d9d" },
+  { key: "closed", name: "Closed", color: "#ff8d9d" },
+  { key: "stale_cycle", name: "Old cycle", color: "#6c6880" },
+  { key: "unknown", name: "No closing date", color: "#b5b0c6" },
 ] as const;
 
 function BreakdownTable({
@@ -137,8 +137,7 @@ export function CoveragePage({
   return (
     <main id="main-content" className="page">
       <header className="max-w-3xl">
-        <p className="eyebrow">The data behind your next step</p>
-        <h1 className="mt-3 font-display text-4xl font-semibold sm:text-5xl">
+        <h1 className="mt-3 font-display text-4xl sm:text-5xl">
           More clarity. Visible coverage.
         </h1>
         <p className="mt-4 text-lg text-muted">
@@ -154,22 +153,16 @@ export function CoveragePage({
         {stats.map(({ label, value, Icon, id }, index) => (
           <div
             key={label}
-            className={`rounded-card border p-5 ${
-              index === 0
-                ? "border-brand bg-brand text-white"
-                : "border-line bg-white"
-            }`}
+            className={`border-t pt-4 ${index === 0 ? "border-brand text-brand" : "border-brand/40"}`}
           >
             <Icon size={23} aria-hidden="true" />
             <p
-              className="mt-5 font-display text-5xl font-semibold tabular-nums"
+              className="mt-5 font-display text-5xl tabular-nums"
               data-testid={`stat-${id}`}
             >
               {value.toLocaleString("en-IN")}
             </p>
-            <h2 className={`mt-3 text-sm font-medium ${
-              index === 0 ? "text-white" : "text-muted"
-            }`}>
+            <h2 className={"mt-3 text-sm font-medium text-muted"}>
               {label}
             </h2>
           </div>
@@ -180,25 +173,25 @@ export function CoveragePage({
         <EmptyState />
       ) : (
         <div className="grid gap-5 lg:grid-cols-2">
-          <section className="card p-5 sm:p-6" aria-labelledby="provider-chart-title">
-            <h2 id="provider-chart-title" className="font-display text-2xl font-semibold">
+          <section className="card pt-5" aria-labelledby="provider-chart-title">
+            <h2 id="provider-chart-title" className="font-display text-2xl">
               Who provides the support?
             </h2>
             <p className="mt-2 text-muted">Number of schemes by provider type.</p>
             <div className="mt-5 h-64" aria-hidden="true">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data.provider} layout="vertical" margin={{ left: 4, right: 20 }}>
-                  <CartesianGrid stroke="#DCE3DE" horizontal={false} />
-                  <XAxis type="number" allowDecimals={false} tick={{ fill: "#526260", fontSize: 14 }} />
+                  <CartesianGrid stroke="#312e42" horizontal={false} />
+                  <XAxis type="number" allowDecimals={false} tick={{ fill: "#aaa5bd", fontSize: 14 }} />
                   <YAxis
                     type="category"
                     dataKey="name"
                     width={125}
-                    tick={{ fill: "#172B2A", fontSize: 14 }}
+                    tick={{ fill: "#f2eff9", fontSize: 14 }}
                     axisLine={false}
                     tickLine={false}
                   />
-                  <Tooltip cursor={{ fill: "#E8F3F0" }} />
+                  <Tooltip cursor={{ fill: "#27253a" }} contentStyle={{ background: "#1d1b2c", border: "1px solid #312e42", color: "#f2eff9" }} />
                   <Bar dataKey="value" name="Schemes" radius={[0, 6, 6, 0]} isAnimationActive={false}>
                     {data.provider.map((item) => (
                       <Cell key={item.name} fill={item.color} />
@@ -210,8 +203,8 @@ export function CoveragePage({
             <BreakdownTable rows={data.provider} caption="Schemes by provider type" testid="table-provider" />
           </section>
 
-          <section className="card p-5 sm:p-6" aria-labelledby="status-chart-title">
-            <h2 id="status-chart-title" className="font-display text-2xl font-semibold">
+          <section className="card pt-5" aria-labelledby="status-chart-title">
+            <h2 id="status-chart-title" className="font-display text-2xl">
               What is open?
             </h2>
             <p className="mt-2 text-muted">
@@ -227,24 +220,24 @@ export function CoveragePage({
                     innerRadius="62%"
                     outerRadius="88%"
                     paddingAngle={4}
-                    stroke="#FFFFFF"
+                    stroke="#13121b"
                     isAnimationActive={false}
                   >
                     {data.status.map((item) => <Cell key={item.name} fill={item.color} />)}
                   </Pie>
-                  <Tooltip />
+                  <Tooltip contentStyle={{ background: "#1d1b2c", border: "1px solid #312e42", color: "#f2eff9" }} />
                 </PieChart>
               </ResponsiveContainer>
               <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                <span className="font-display text-4xl font-semibold">{schemes.length}</span>
+                <span className="font-display text-4xl">{schemes.length}</span>
                 <span className="text-sm text-muted">total schemes</span>
               </div>
             </div>
             <BreakdownTable rows={data.status} caption="Schemes by application status" testid="table-status" />
           </section>
 
-          <section className="card p-5 sm:p-6">
-            <h2 className="font-display text-2xl font-semibold">Support by study level</h2>
+          <section className="card pt-5">
+            <h2 className="font-display text-2xl">Support by study level</h2>
             <p className="mt-2 text-muted">
               A scheme may support both UG and PG. These counts can overlap.
             </p>
@@ -255,9 +248,9 @@ export function CoveragePage({
                     <span>{item.name}</span>
                     <span>{item.value}</span>
                   </div>
-                  <div className="h-4 overflow-hidden rounded-full bg-brand-light">
+                  <div className="h-4 bg-brand-light">
                     <div
-                      className="h-full rounded-full bg-brand"
+                      className="h-full bg-brand"
                       style={{ width: `${(item.value / schemes.length) * 100}%` }}
                     />
                   </div>
@@ -267,8 +260,8 @@ export function CoveragePage({
             <BreakdownTable rows={data.level} caption="Schemes by study level" testid="table-level" />
           </section>
 
-          <section className="card p-5 sm:p-6">
-            <h2 className="font-display text-2xl font-semibold">Where support reaches</h2>
+          <section className="card pt-5">
+            <h2 className="font-display text-2xl">Where support reaches</h2>
             <p className="mt-2 text-muted">
               Location tags, with nationwide schemes shown separately.
             </p>

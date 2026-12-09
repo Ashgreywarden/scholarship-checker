@@ -15,7 +15,7 @@ export function LoadingState({
         <div
           key={item}
           aria-hidden="true"
-          className="card space-y-4 p-6 motion-safe:animate-pulse"
+          className="card space-y-4 pt-6 motion-safe:animate-pulse"
         >
           <div className="h-5 w-28 rounded bg-line" />
           <div className="h-7 w-3/4 rounded bg-line" />
@@ -36,7 +36,7 @@ export function ErrorState({
   onRetry?: () => void;
 }) {
   return (
-    <div role="alert" className="card p-6" data-testid="error-panel">
+    <div role="alert" className="card pt-6" data-testid="error-panel">
       <AlertCircle className="text-status-red" aria-hidden="true" />
       <h2 className="mt-3 text-xl font-semibold">{title}</h2>
       <p className="mt-2 max-w-xl text-muted">{message}</p>
@@ -61,9 +61,9 @@ export function EmptyState({
   message?: string;
 }) {
   return (
-    <div className="card px-6 py-12 text-center" role="status">
+    <div className="card py-12 text-center" role="status">
       <SearchX size={32} className="mx-auto text-brand" aria-hidden="true" />
-      <h2 className="mt-4 font-display text-2xl font-semibold">
+      <h2 className="mt-4 font-display text-2xl">
         {title ?? (filtered ? "No schemes match these filters" : "No schemes to show yet")}
       </h2>
       <p className="mx-auto mt-3 max-w-md text-muted">

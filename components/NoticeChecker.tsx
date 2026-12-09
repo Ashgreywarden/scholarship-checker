@@ -87,8 +87,7 @@ export function NoticeChecker({
 
   return (
     <main id="main-content" className="page max-w-4xl">
-      <p className="eyebrow">Check a notice</p>
-      <h1 className="mt-3 font-display text-3xl font-semibold sm:text-4xl">
+      <h1 className="mt-3 font-display text-3xl sm:text-4xl">
         Does this scholarship fit you?
       </h1>
       <p className="mt-4 max-w-2xl text-muted">
@@ -98,14 +97,14 @@ export function NoticeChecker({
       </p>
 
       {ready && !profile && (
-        <div className="card mt-6 p-5" data-testid="need-profile">
+        <div className="card mt-6 pt-5" data-testid="need-profile">
           <p className="font-semibold">Create your profile first</p>
           <p className="mt-1 text-muted">We need your answers to check the rules.</p>
           <Link href="/profile" className="text-link mt-2">Fill my profile</Link>
         </div>
       )}
 
-      <form onSubmit={check} className="card mt-6 p-5 sm:p-7">
+      <form onSubmit={check} className="card mt-6 pt-5">
         <label htmlFor="notice-text" className="field-label">
           Scholarship notice
         </label>
@@ -197,7 +196,7 @@ export function NoticeChecker({
         )}
         {result && state === "success" && (
           <div ref={resultRef} tabIndex={-1}>
-            <h2 className="mb-4 font-display text-2xl font-semibold">Your fit check</h2>
+            <h2 className="mb-4 font-display text-2xl">Your fit check</h2>
             <SchemeCard scheme={result} initiallyExpanded />
             <p className="mt-4 text-sm text-muted">
               Results use your saved profile. Work experience given in hours is counted at 1,400 hours per year.

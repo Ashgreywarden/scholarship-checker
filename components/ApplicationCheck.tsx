@@ -6,9 +6,9 @@ import { checkApplication, type FlawSeverity } from "@/lib/ui/applicationCheck";
 import type { Scheme } from "@/lib/ui/types";
 
 const GROUPS: { severity: FlawSeverity; heading: string; Icon: typeof AlertOctagon; className: string }[] = [
-  { severity: "blocker", heading: "Likely to be rejected", Icon: AlertOctagon, className: "border-status-red/30 bg-status-redBg text-status-red" },
-  { severity: "gap", heading: "Confirm before you apply", Icon: CircleHelp, className: "border-accent/60 bg-status-amberBg text-status-amber" },
-  { severity: "paperwork", heading: "Paperwork that gets applications rejected", Icon: FileText, className: "border-line bg-white text-ink" },
+  { severity: "blocker", heading: "Likely to be rejected", Icon: AlertOctagon, className: "border-status-red/40 text-status-red" },
+  { severity: "gap", heading: "Confirm before you apply", Icon: CircleHelp, className: "border-accent text-status-amber" },
+  { severity: "paperwork", heading: "Paperwork that gets applications rejected", Icon: FileText, className: "border-line text-ink" },
 ];
 
 const READINESS = {
@@ -28,7 +28,7 @@ export function ApplicationCheck({ schemes, defaultId }: { schemes: Scheme[]; de
 
   return (
     <section aria-labelledby="check-heading" className="mt-12" data-testid="application-check">
-      <h2 id="check-heading" className="flex items-center gap-2 font-display text-2xl font-semibold">
+      <h2 id="check-heading" className="flex items-center gap-2 font-display text-2xl">
         <ClipboardCheck size={22} className="text-brand" aria-hidden="true" />
         Check my application
       </h2>
@@ -38,7 +38,7 @@ export function ApplicationCheck({ schemes, defaultId }: { schemes: Scheme[]; de
         students up.
       </p>
 
-      <div className="card mt-4 p-5 sm:p-6">
+      <div className="card mt-4 pt-5">
         <label htmlFor="check-scheme" className="field-label">
           Scheme to check
         </label>
@@ -57,12 +57,12 @@ export function ApplicationCheck({ schemes, defaultId }: { schemes: Scheme[]; de
         </select>
 
         <p
-          className={`mt-5 rounded-lg border-l-4 py-2 pl-4 font-semibold ${
+          className={`mt-6 font-display text-xl ${
             check.readiness === "blocked"
-              ? "border-status-red text-status-red"
+              ? "text-status-red"
               : check.readiness === "gaps"
-                ? "border-accent text-status-amber"
-                : "border-status-green text-status-green"
+                ? "text-status-amber"
+                : "text-status-green"
           }`}
           data-testid="readiness"
           data-value={check.readiness}
@@ -75,13 +75,13 @@ export function ApplicationCheck({ schemes, defaultId }: { schemes: Scheme[]; de
           if (!items.length) return null;
           return (
             <div key={severity} className="mt-6">
-              <h3 className="flex items-center gap-2 font-semibold">
+              <h3 className="flex items-center gap-2 font-display text-lg">
                 <Icon size={18} aria-hidden="true" />
                 {heading} ({items.length})
               </h3>
               <ul className={`mt-2 grid gap-2 ${severity === "paperwork" ? "sm:grid-cols-2" : ""}`}>
                 {items.map((f, i) => (
-                  <li key={i} className={`rounded-lg border p-3 ${className}`} data-severity={severity}>
+                  <li key={i} className={`border-t py-3 ${className}`} data-severity={severity}>
                     <p className="font-semibold">{f.title}</p>
                     <p className="mt-0.5 text-sm text-ink/80">{f.detail}</p>
                     {f.quote && (

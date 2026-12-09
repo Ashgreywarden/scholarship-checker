@@ -1,35 +1,37 @@
 @import "tailwindcss";
 
 /*
-  ScholarPath theme, written for Tailwind v4 (CSS-first). The v3 `tailwind.config.ts`
-  from the design is not used: its colours, shadow, radius, fonts and animation are
-  declared here instead, which gives the same class names (bg-brand, text-muted,
-  rounded-card, shadow-card, font-display, animate-enter, text-status-greenBg ...).
+  ScholarPath theme, written for Tailwind v4 (CSS-first). A dark theme: lavender serif
+  headlines on indigo black, a lighter wash for the hero, rows under hairlines instead of boxes. Class names used by the components: bg-brand, text-muted, font-display,
+  animate-enter, text-status-greenBg ...
 */
 @theme {
-  --color-brand: #2446b4;
-  --color-brand-dark: #19338a;
-  --color-brand-light: #e6ecfa;
-  --color-accent: #f0a21a;
-  --color-paper: #f8f6f1;
-  --color-ink: #1c2238;
-  --color-muted: #5a6075;
-  --color-line: #ddd9cf;
-  --color-margin: #d64545;
+  /* Paints */
+  --color-brand: #b3abff; /* lavender: headlines, actions, the wordmark */
+  --color-brand-dark: #cfc9ff;
+  --color-brand-light: #1d1b2c; /* a lighter indigo wash: the hero ground */
+  --color-accent: #f2a4bb; /* rose: small marks, numerals, quote marks */
+  --color-accent-dark: #e27f9d;
+  --color-margin: #ff8d9d; /* bright rose: flagged quotes */
+  --color-paper: #13121b; /* indigo black: the ground */
+  --color-ink: #f2eff9;
+  --color-muted: #aaa5bd;
+  --color-line: #312e42; /* a hairline on the dark ground */
 
-  --color-status-green: #15703a;
-  --color-status-greenBg: #e9f7ee;
-  --color-status-amber: #92400e;
-  --color-status-amberBg: #fdf5e3;
-  --color-status-red: #b91c1c;
-  --color-status-redBg: #fbeeee;
-  --color-status-grey: #4b5563;
-  --color-status-greyBg: #efede8;
-  --color-status-blue: #075985;
-  --color-status-blueBg: #e9f3fb;
+  /* Verdict and deadline paints. Each badge also carries a word and an icon. */
+  --color-status-green: #8fdcb0;
+  --color-status-greenBg: #17302a;
+  --color-status-amber: #f3cf7c;
+  --color-status-amberBg: #3b2f12;
+  --color-status-red: #ff9c9c;
+  --color-status-redBg: #3d1a20;
+  --color-status-grey: #b5b0c6;
+  --color-status-greyBg: #27253a;
+  --color-status-blue: #93d3ea;
+  --color-status-blueBg: #142c37;
 
-  --shadow-card: 0 1px 0 rgba(20, 27, 45, 0.05), 0 12px 24px -20px rgba(36, 70, 180, 0.35);
-  --radius-card: 0.875rem;
+  --shadow-card: none;
+  --radius-card: 0;
 
   --animate-enter: enter 180ms ease-out both;
   @keyframes enter {
@@ -42,6 +44,17 @@
       transform: translateY(0);
     }
   }
+
+  /* The hero lettering is painted in once, left to right. */
+  --animate-paint: paint 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  @keyframes paint {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(-10% -10% -10% -10%);
+    }
+  }
 }
 
 /* The next/font variables are named *-nf so they don't clash with the theme names. */
@@ -52,12 +65,14 @@
 
 @layer base {
   html {
-    color-scheme: light;
+    color-scheme: dark;
     -webkit-text-size-adjust: 100%;
+    scrollbar-color: #b3abff #13121b;
   }
 
   body {
     @apply bg-paper font-sans text-base leading-relaxed text-ink antialiased;
+    caret-color: #b3abff;
   }
 
   h1,
@@ -76,30 +91,29 @@
   progress {
     appearance: none;
     border: 0;
-    background-color: var(--color-brand-light);
+    background-color: #27253a;
     color: var(--color-brand);
   }
   progress::-webkit-progress-bar {
-    background-color: var(--color-brand-light);
+    background-color: #27253a;
   }
   progress::-webkit-progress-value {
     background-color: var(--color-brand);
-    border-radius: 9999px;
   }
   progress::-moz-progress-bar {
     background-color: var(--color-brand);
-    border-radius: 9999px;
   }
 
   :focus-visible {
-    outline: 3px solid #2446b4;
-    outline-offset: 4px;
+    outline: 3px solid #f2a4bb;
+    outline-offset: 3px;
   }
 
   ::selection {
-    background: #f0a21a;
-    color: #1c2238;
+    background: #b3abff;
+    color: #13121b;
   }
+
 }
 
 @layer components {
@@ -107,57 +121,66 @@
     @apply mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8;
   }
 
+  /* A painted band: full-width colour, content inside the page measure. */
+  .band {
+    @apply w-full;
+  }
+  .band-wash {
+    @apply bg-brand-light text-ink;
+  }
+  /* The footer band: the same lighter wash as the hero. */
+  .band-ink {
+    @apply bg-brand-light text-ink;
+  }
+  .band-inner {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* No boxes. What used to be a card is a section under a painted rule. */
   .card {
-    @apply rounded-card border border-line bg-white shadow-card;
+    @apply border-t border-brand/40;
   }
 
-  /* A scheme card's left edge carries its verdict colour, so a list can be scanned at a glance. */
-  .card[data-verdict] {
-    border-left-width: 4px;
-  }
-  .card[data-verdict="eligible"] {
-    border-left-color: var(--color-status-green);
-  }
-  .card[data-verdict="passes_checkable"] {
-    border-left-color: var(--color-status-blue);
-  }
-  .card[data-verdict="cant_tell"] {
-    border-left-color: var(--color-accent);
-  }
-  .card[data-verdict="not_eligible"] {
-    border-left-color: var(--color-status-red);
-  }
-
-  .eyebrow {
-    @apply text-base font-semibold text-brand;
+  /* Display lettering for the hero and the wordmark. */
+  .lettering {
+    @apply font-display text-brand;
   }
 
   .btn-primary {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand px-5 py-3 font-semibold text-white shadow-[0_2px_0_#19338a] transition-[background-color,transform] hover:bg-brand-dark active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-sm bg-brand px-5 py-3 font-display text-lg text-paper transition-colors hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-secondary {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-brand bg-white px-5 py-3 font-semibold text-brand transition-colors hover:bg-brand-light disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-sm border border-brand bg-transparent px-5 py-3 font-display text-lg text-brand transition-colors hover:bg-brand hover:text-paper disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .field {
-    @apply min-h-12 w-full rounded-lg border border-[#b5b9c7] bg-white px-4 py-3 text-base text-ink placeholder:text-muted;
+    @apply min-h-12 w-full rounded-sm border border-line bg-brand-light px-4 py-3 text-base text-ink placeholder:text-muted focus:border-brand;
   }
 
   .field-label {
     @apply mb-2 block font-semibold;
   }
 
-  /* The landing hero's "answer sheet": ruled lines and a red margin, like an exam booklet. */
-  .ruled-sheet {
-    background-color: #fff;
-    background-image:
-      linear-gradient(to right, transparent 2.75rem, var(--color-margin) 2.75rem, var(--color-margin) calc(2.75rem + 1.5px), transparent calc(2.75rem + 1.5px)),
-      repeating-linear-gradient(to bottom, transparent 0, transparent calc(2rem - 1px), #e4e0d6 calc(2rem - 1px), #e4e0d6 2rem);
+  /* A painted verdict or status word: flat, square-cornered, no pill. */
+  .stamp {
+    @apply inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1 font-display text-sm leading-snug;
+  }
+
+  /* A quote hangs from an oversized painted quote mark. */
+  .painted-quote {
+    @apply relative pl-8 text-muted;
+  }
+  .painted-quote::before {
+    content: "\201C";
+    @apply absolute -top-1.5 left-0 font-sans text-5xl font-bold leading-none text-accent-dark;
+  }
+  .painted-quote-flagged::before {
+    @apply text-margin;
   }
 
   .text-link {
-    @apply inline-flex min-h-11 items-center gap-2 font-semibold text-brand underline decoration-brand/40 underline-offset-4 hover:decoration-brand;
+    @apply inline-flex min-h-11 items-center gap-2 font-semibold text-brand underline decoration-brand/50 decoration-2 underline-offset-4 hover:decoration-brand;
   }
 }
 

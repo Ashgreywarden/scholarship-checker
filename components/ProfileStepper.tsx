@@ -236,10 +236,10 @@ export function ProfileStepper({
           {options.map(([value, label]) => (
             <label
               key={value}
-              className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border p-4 ${
+              className={`flex min-h-12 cursor-pointer items-center gap-3 border-b-2 px-1 py-3 ${
                 profile.disability === value
-                  ? "border-brand bg-brand-light"
-                  : "border-muted bg-white"
+                  ? "border-brand font-semibold text-brand"
+                  : "border-line"
               }`}
             >
               <input
@@ -281,8 +281,7 @@ export function ProfileStepper({
     <main id="main-content" className="page">
       <div className="grid gap-8 lg:grid-cols-[250px_1fr]">
         <aside>
-          <p className="eyebrow">Your profile</p>
-          <h1 className="mt-3 font-display text-3xl font-semibold">
+          <h1 className="mt-3 font-display text-3xl">
             One step at a time.
           </h1>
           <p className="mt-3 text-muted">No login. You can change your answers later.</p>
@@ -296,12 +295,12 @@ export function ProfileStepper({
                   index === step ? "font-semibold text-brand" : "text-muted"
                 }`}
               >
-                <span className={`flex size-9 shrink-0 items-center justify-center rounded-full ${
+                <span className={`flex size-9 shrink-0 items-center justify-center rounded-sm ${
                   index < step
-                    ? "bg-brand text-white"
+                    ? "bg-brand text-paper"
                     : index === step
-                      ? "bg-accent text-ink"
-                      : "border border-line bg-white"
+                      ? "bg-brand text-paper"
+                      : "border border-line"
                 }`}>
                   {index < step
                     ? <Check size={17} aria-hidden="true" />
@@ -313,7 +312,7 @@ export function ProfileStepper({
           </ol>
         </aside>
 
-        <section className="card p-5 sm:p-8">
+        <section className="card pt-5 sm:pt-6">
           <p id="step-progress-label" className="text-sm font-semibold text-brand">
             Step {step + 1} of {STEPS.length}
           </p>
@@ -321,14 +320,14 @@ export function ProfileStepper({
             aria-labelledby="step-progress-label"
             value={step + 1}
             max={STEPS.length}
-            className="mt-3 h-2 w-full overflow-hidden rounded-full accent-brand"
+            className="mt-3 h-2 w-full accent-brand"
           />
 
           <div className="mt-7">
             <h2
               ref={headingRef}
               tabIndex={-1}
-              className="font-display text-2xl font-semibold sm:text-3xl"
+              className="font-display text-2xl sm:text-3xl"
             >
               {STEPS[step].title}
             </h2>
@@ -458,8 +457,8 @@ export function ProfileStepper({
                         {Object.entries(OTHER_GROUPS).map(([id, label]) => (
                           <label
                             key={id}
-                            className={`flex min-h-12 cursor-pointer items-start gap-3 rounded-lg border p-4 ${
-                              ticked.has(id) ? "border-brand bg-brand-light" : "border-muted bg-white"
+                            className={`flex min-h-12 cursor-pointer items-start gap-3 border-b-2 px-1 py-3 ${
+                              ticked.has(id) ? "border-brand font-semibold text-brand" : "border-line"
                             }`}
                           >
                             <input

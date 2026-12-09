@@ -163,9 +163,8 @@ export function ResultsPage({
     <main id="main-content" className="page">
       <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="eyebrow">Your scholarship path</p>
           <h1
-            className="mt-3 font-display text-3xl font-semibold sm:text-4xl"
+            className="mt-3 font-display text-3xl sm:text-4xl"
             data-testid="results-heading"
           >
             {loading
@@ -192,7 +191,7 @@ export function ResultsPage({
       ) : (
         <>
           <section aria-labelledby="best-heading" className="mt-8" data-testid="best-section">
-            <h2 id="best-heading" className="flex items-center gap-2 font-display text-2xl font-semibold">
+            <h2 id="best-heading" className="flex items-center gap-2 font-display text-2xl">
               <Sparkles size={22} className="text-brand" aria-hidden="true" />
               Best matches for you
             </h2>
@@ -218,7 +217,7 @@ export function ResultsPage({
                     ))}
                   </div>
                 ) : (
-                  <p className="card mt-4 p-5 text-muted" data-testid="best-empty">
+                  <p className="mt-4 text-muted" data-testid="best-empty">
                     {best.length
                       ? "None of your best matches fit these filters."
                       : "No open schemes stand out for your answers yet. See the other schemes below."}
@@ -234,7 +233,7 @@ export function ResultsPage({
           )}
 
           <section aria-labelledby="more-heading" className="mt-12">
-            <h2 id="more-heading" className="font-display text-2xl font-semibold">
+            <h2 id="more-heading" className="font-display text-2xl">
               More schemes you may qualify for
             </h2>
 
@@ -283,10 +282,10 @@ export function ResultsPage({
                     aria-pressed={filters.includes(value)}
                     data-testid={`filter-${value}`}
                     onClick={() => toggle(value)}
-                    className={`min-h-11 rounded-full border px-4 py-2 font-semibold transition-colors ${
+                    className={`min-h-11 rounded-sm border-2 px-4 py-2 font-display transition-colors ${
                       filters.includes(value)
-                        ? "border-brand bg-brand text-white"
-                        : "border-line bg-white text-muted hover:border-brand"
+                        ? "border-brand bg-brand text-paper"
+                        : "border-line bg-transparent text-ink hover:border-brand"
                     }`}
                   >
                     {label}
@@ -296,10 +295,10 @@ export function ResultsPage({
                   type="button"
                   aria-pressed={sort === "amount"}
                   onClick={() => setSort(sort === "amount" ? "recommended" : "amount")}
-                  className={`inline-flex min-h-11 items-center gap-2 rounded-full border px-4 py-2 font-semibold ${
+                  className={`inline-flex min-h-11 items-center gap-2 rounded-sm border-2 px-4 py-2 font-display ${
                     sort === "amount"
-                      ? "border-brand bg-brand text-white"
-                      : "border-line bg-white text-muted"
+                      ? "border-brand bg-brand text-paper"
+                      : "border-line bg-transparent text-ink"
                   }`}
                 >
                   Amount
@@ -379,8 +378,8 @@ export function ResultsPage({
           It runs on its own, so a failure there never affects the rest. */}
       {!loading && webSearch}
 
-      <aside className="mt-10 rounded-card border border-dashed border-brand/40 p-5">
-        <h2 className="flex items-center gap-2 font-semibold">
+      <aside className="mt-12 border-t border-brand/40 pt-6">
+        <h2 className="flex items-center gap-2 font-display text-xl">
           <MessageCircle size={20} className="text-brand" aria-hidden="true" />
           Got a scholarship message on WhatsApp?
         </h2>
